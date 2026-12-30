@@ -2,6 +2,9 @@
 
 > **Bringing Fresh, Authentic Homemade Meals from Verified Neighborhood Chefs to Your Doorstep.**
 
+- **Live Demo:** https://home-bites-nu.vercel.app
+- **Repository:** https://github.com/raghul692/home-made-food-delivery-
+
 ![Home Bites UI/UX Design Preview](docs/design-assets/3.png)
 
 ## Overview
