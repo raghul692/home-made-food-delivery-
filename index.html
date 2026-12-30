@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="Home Bites connects verified home chefs with customers for fresh, authentic, preservative-free homemade meals and customizable tiffin meal plans."
+    />
+    <title>Home Bites | Fresh Homemade Meals from Verified Home Chefs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        const raw = localStorage.getItem('home-bites-state-v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const prefs = parsed?.state?.preferences;
+          if (prefs?.theme) {
+            document.documentElement.setAttribute('data-theme', prefs.theme);
+          }
+          if (prefs?.fontScale) {
+            document.documentElement.setAttribute('data-font-scale', prefs.fontScale);
+          }
+          if (prefs?.highContrast) {
+            document.documentElement.setAttribute('data-contrast', 'high');
+          }
+          if (prefs?.reducedMotion) {
+            document.documentElement.setAttribute('data-reduced-motion', 'true');
+          }
+          if (prefs?.enhancedFocus) {
+            document.documentElement.setAttribute('data-focus-enhanced', 'true');
+          }
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

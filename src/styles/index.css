@@ -1,0 +1,202 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: calc(16px * var(--a11y-font-scale));
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :root[data-reduced-motion='true'] {
+    scroll-behavior: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: clip;
+    accent-color: var(--brand-primary);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+  }
+
+  .micro-tag {
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Focus Indicators (WCAG 2.4.7 & 1.4.11) */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  :root[data-focus-enhanced='true'] :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3.5px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+}
+
+/* Skip Link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 9999;
+  background: var(--brand-primary);
+  color: var(--brand-primary-ink);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-control);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 150ms var(--ease-tactile);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Visually Hidden Utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Calibrated Glassmorphism */
+.glass-surface {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 0 var(--glass-specular), var(--shadow-card);
+}
+
+.glass-surface-heavy {
+  background: var(--glass-bg-heavy);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 0 var(--glass-specular), var(--shadow-card);
+}
+
+/* Subtle Culinary Grain Overlay */
+.grain-backdrop {
+  position: relative;
+}
+.grain-backdrop::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Form Input States (:user-invalid / :user-valid after interaction) */
+@layer components {
+  .hb-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    font-size: max(1rem, 1em);
+    font-family: inherit;
+    color: var(--text-primary);
+    background-color: var(--bg-subtle);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+    transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+  }
+  .hb-input::placeholder {
+    color: var(--text-muted);
+  }
+  .hb-input:hover:not(:disabled) {
+    border-color: var(--border-strong);
+  }
+  .hb-input:user-invalid,
+  .hb-input[aria-invalid='true'] {
+    border-color: var(--nonveg-fg);
+    background-color: var(--nonveg-bg);
+  }
+  .hb-input:user-valid[data-touched='true'] {
+    border-color: var(--veg-fg);
+  }
+  .hb-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+/* Skeleton Shimmer (Zero CLS) */
+.hb-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-subtle) 25%,
+    var(--bg-interactive) 50%,
+    var(--bg-subtle) 75%
+  );
+  background-size: 200% 100%;
+  border-radius: var(--radius-inner);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduced-motion='true']) .hb-skeleton {
+    animation: hb-shimmer 1.5s infinite linear;
+  }
+}
+
+@keyframes hb-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* 3D Flip Card Helpers */
+.perspective-1000 {
+  perspective: 1100px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Reduced Motion Global Guard */
+:root[data-reduced-motion='true'] *,
+:root[data-reduced-motion='true'] *::before,
+:root[data-reduced-motion='true'] *::after {
+  transition-duration: 0.05s !important;
+  scroll-behavior: auto !important;
+}

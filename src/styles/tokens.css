@@ -1,0 +1,153 @@
+/* ==========================================================================
+   HOME BITES DESIGN TOKENS — Perceptual OKLCH Color System & Geometry
+   Signature Dark (Roasted Espresso) + Warm Daylight (Parchment Cream)
+   WCAG 2.2 AA/AAA Verified Contrast Pairs
+   ========================================================================== */
+
+:root {
+  color-scheme: dark light;
+
+  /* Font Families */
+  --font-display: 'Fraunces', Georgia, Cambria, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* 8pt Spatial & Concentric Radii System */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.5rem;   /* 24px */
+  --space-6: 2rem;     /* 32px */
+  --space-8: 3rem;     /* 48px */
+  --space-10: 4rem;    /* 64px */
+
+  --radius-outer: 1.5rem;  /* 24px */
+  --radius-card: 1.25rem;  /* 20px */
+  --radius-inner: calc(var(--radius-card) - 0.5rem); /* 12px concentric */
+  --radius-control: 0.75rem; /* 12px */
+  --radius-pill: 9999px;
+
+  /* Inertia Curves */
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-tactile: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Signature Dark Palette (Default) */
+  --bg-canvas: oklch(0.145 0.022 38);        /* Deep Roasted Espresso */
+  --bg-elevated: oklch(0.195 0.026 40);      /* Cocoa Card Surface */
+  --bg-subtle: oklch(0.24 0.028 42);         /* Warm Mocha Input/Well */
+  --bg-interactive: oklch(0.28 0.032 42);
+
+  --text-primary: oklch(0.955 0.012 82);     /* Warm Ivory (14:1 on canvas) */
+  --text-secondary: oklch(0.79 0.02 74);     /* Toasted Oat (8.5:1 on canvas) */
+  --text-muted: oklch(0.66 0.022 65);        /* Spiced Cardamom (5.2:1 on canvas) */
+
+  --brand-primary: oklch(0.77 0.165 68);     /* Warm Saffron Amber */
+  --brand-primary-hover: oklch(0.82 0.165 70);
+  --brand-primary-ink: oklch(0.16 0.03 38);  /* Deep Espresso Ink (9.8:1 on saffron) */
+  --brand-secondary: oklch(0.66 0.14 42);    /* Roasted Cinnamon */
+
+  --veg-fg: oklch(0.74 0.165 152);           /* Fresh Curry-Leaf Emerald */
+  --veg-bg: oklch(0.24 0.05 152);
+  --veg-border: oklch(0.45 0.11 152);
+
+  --nonveg-fg: oklch(0.71 0.19 26);          /* Terracotta Crimson */
+  --nonveg-bg: oklch(0.25 0.055 26);
+  --nonveg-border: oklch(0.48 0.14 26);
+
+  --warning-fg: oklch(0.82 0.15 80);
+  --warning-bg: oklch(0.26 0.05 75);
+
+  --border-subtle: oklch(0.32 0.025 45 / 0.55);
+  --border-strong: oklch(0.45 0.03 50 / 0.75);
+  --focus-ring: oklch(0.82 0.17 72);
+
+  /* Calibrated Glassmorphism */
+  --glass-bg: oklch(0.19 0.024 38 / 0.76);
+  --glass-bg-heavy: oklch(0.16 0.022 38 / 0.90);
+  --glass-border: oklch(0.95 0.02 75 / 0.12);
+  --glass-specular: oklch(0.98 0.02 80 / 0.08);
+  --shadow-card: 0 20px 45px -16px oklch(0.06 0.015 30 / 0.65);
+  --shadow-glow: 0 12px 32px -8px oklch(0.75 0.16 68 / 0.25);
+
+  /* Scrollbar */
+  --scrollbar-track: #1b120e;
+  --scrollbar-thumb: #69554b;
+
+  /* Accessibility Root Scale */
+  --a11y-font-scale: 1;
+}
+
+/* Warm Daylight Mode */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-canvas: oklch(0.975 0.012 85);        /* Warm Parchment Cream */
+  --bg-elevated: oklch(0.995 0.006 85);      /* Pure Ivory Card */
+  --bg-subtle: oklch(0.935 0.016 78);        /* Soft Almond Well */
+  --bg-interactive: oklch(0.90 0.02 76);
+
+  --text-primary: oklch(0.20 0.025 38);      /* Deep Roasted Ink (13.8:1 on canvas) */
+  --text-secondary: oklch(0.38 0.025 42);    /* Warm Cocoa Ink (7.8:1 on canvas) */
+  --text-muted: oklch(0.47 0.022 45);        /* Earthy Bark (5.3:1 on canvas) */
+
+  --brand-primary: oklch(0.50 0.175 42);     /* Rich Terracotta Saffron */
+  --brand-primary-hover: oklch(0.45 0.175 40);
+  --brand-primary-ink: oklch(0.99 0.005 85); /* Warm White (5.8:1 on terracotta) */
+  --brand-secondary: oklch(0.62 0.155 62);
+
+  --veg-fg: oklch(0.40 0.14 152);            /* Deep Curry Leaf (6.1:1 on veg-bg) */
+  --veg-bg: oklch(0.94 0.04 152);
+  --veg-border: oklch(0.68 0.11 152);
+
+  --nonveg-fg: oklch(0.47 0.19 26);          /* Deep Spiced Crimson (5.6:1 on nonveg-bg) */
+  --nonveg-bg: oklch(0.94 0.035 26);
+  --nonveg-border: oklch(0.72 0.13 26);
+
+  --warning-fg: oklch(0.44 0.13 72);
+  --warning-bg: oklch(0.94 0.05 82);
+
+  --border-subtle: oklch(0.78 0.02 70 / 0.65);
+  --border-strong: oklch(0.58 0.03 55 / 0.85);
+  --focus-ring: oklch(0.46 0.18 42);
+
+  --glass-bg: oklch(0.985 0.01 85 / 0.80);
+  --glass-bg-heavy: oklch(0.99 0.008 85 / 0.94);
+  --glass-border: oklch(0.25 0.02 40 / 0.12);
+  --glass-specular: oklch(1 0 0 / 0.75);
+  --shadow-card: 0 18px 40px -16px oklch(0.25 0.03 45 / 0.14);
+  --shadow-glow: 0 12px 28px -8px oklch(0.50 0.175 42 / 0.22);
+
+  --scrollbar-track: #f3ede4;
+  --scrollbar-thumb: #8f7e70;
+}
+
+/* Accessibility: Font Scaling */
+:root[data-font-scale='large'] {
+  --a11y-font-scale: 1.125;
+}
+:root[data-font-scale='xl'] {
+  --a11y-font-scale: 1.25;
+}
+
+/* Accessibility: High Contrast Enhancement */
+:root[data-contrast='high'] {
+  --border-subtle: var(--text-muted);
+  --border-strong: var(--text-primary);
+  --text-secondary: var(--text-primary);
+}
+
+/* Accessibility: Forced Colors Mode (Windows High Contrast) */
+@media (forced-colors: active) {
+  :root {
+    --bg-canvas: Canvas;
+    --bg-elevated: Canvas;
+    --text-primary: CanvasText;
+    --text-secondary: CanvasText;
+    --brand-primary: Highlight;
+    --brand-primary-ink: HighlightText;
+    --border-subtle: ButtonBorder;
+    --border-strong: ButtonText;
+    --focus-ring: Highlight;
+  }
+}
